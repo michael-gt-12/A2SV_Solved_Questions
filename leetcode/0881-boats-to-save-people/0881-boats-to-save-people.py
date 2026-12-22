@@ -1,30 +1,16 @@
 class Solution:
-    def numRescueBoats(self, people: List[int], limit: int) -> int:
-        n = len(people)
+    def numRescueBoats(self, people: list[int], limit: int) -> int:
+        boats = 0
         people.sort()
-        boat = 0
-        popped = []
-        for i in range(n):
-            if people[i] == limit:
-                boat += 1
-                popped.append(i)
-        for i in sorted(popped,reverse = True):
-            people.pop(i)
-        n = len(people)
-        a = 0
-        b = n-1
-        while b >= a:
-            if people[a] + people[b] <= limit:
-                boat += 1
-                a += 1
-                b -= 1
-            else:
-                boat += 1
-                b -= 1
-        return boat
-
-
+        right = len(people) - 1
+        left = 0
+        while left <= right:
+            if people[right] + people[left] > limit:
+                boats += 1
+                right -= 1
+            elif people[right] + people[left] <= limit:
+                left += 1
+                right -= 1
+                boats += 1
+        return boats
         
-
-
-
